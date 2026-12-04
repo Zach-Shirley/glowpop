@@ -119,3 +119,8 @@ body { background: radial-gradient(120% 80% at 50% 110%, #2a3b5c 0%, #1a1f48 45%
 .lantern-i { font-size: 20px; line-height: 1; filter: grayscale(1) brightness(0.5); }
 .lantern-i.on { filter: none; }
 @media (max-height: 500px) { .tip { display: none; } }
+/* bees get a red dashed warning ring so nobody needs the tip to spot them */
+.flower.has.bee .ring { opacity: 1; border: 3px dashed rgba(255, 110, 110, 0.85); animation: spin 6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* banners float over the top bar, never over the flowers */
+.banner { top: max(10px, env(safe-area-inset-top)); font-size: clamp(18px, 4.2vw, 26px); padding: 6px 20px; border-radius: 999px; background: rgba(40, 44, 100, 0.92); z-index: 5; }

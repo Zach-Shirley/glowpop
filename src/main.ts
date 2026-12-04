@@ -64,7 +64,7 @@ function handle() {
       case 'catch':
         sfx(e.kind === 'gold' ? 'gold' : 'catch', garden.combo);
         flash(flowers[e.hole], 'caught'); pop(e.hole, `+${e.points}`);
-        if (garden.combo > 0 && garden.combo % 5 === 0 && garden.multiplier <= 5) banner(`×${garden.multiplier}!`);
+        if (garden.combo > 0 && garden.combo % 5 === 0 && garden.combo <= 20) banner(`×${garden.multiplier}!`);
         break;
       case 'sting': sfx('sting'); flash(flowers[e.hole], 'stung'); pop(e.hole, mode === 'night' ? '−3 s' : 'Bzz!', true); break;
       case 'escape': sfx('escape'); break;
