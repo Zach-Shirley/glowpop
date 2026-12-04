@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#14183a" />
+    <meta name="description" content="Glowpop: fireflies peek out of night-garden flowers. Tap them before they fade, but leave the sleepy bees alone." />
+    <meta property="og:title" content="Glowpop" />
+    <meta property="og:description" content="Catch fireflies in a night garden. Quick taps, big combos, no bees." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Glowpop</title>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true" id="sky"></div>
+
+    <main class="game" id="game" hidden>
+      <div class="bar">
+        <div class="pill big"><b id="score">0</b></div>
+        <div class="pill" id="combo-pill">×<b id="mult">1</b><span class="lbl" id="combo">0 in a row</span></div>
+        <div class="pill" id="status"></div>
+        <button class="pill btn-icon" id="pause" type="button" aria-label="Pause">❚❚</button>
+      </div>
+      <div class="garden" id="garden" aria-label="Flowers"></div>
+      <p class="tip" id="tip"></p>
+    </main>
+    <div class="banner" id="banner"></div>
+
+    <section class="overlay" id="menu">
+      <div class="panel">
+        <h1 class="logo">Glow<span>pop</span></h1>
+        <p class="tag">Tap the fireflies before they fade. Leave the sleepy bees alone!</p>
+        <button class="btn primary" id="play-night" type="button">Firefly Night <small>60 s</small></button>
+        <button class="btn" id="play-keeper" type="button">Lantern Keeper <small>3 lanterns</small></button>
+        <button class="btn" id="how-btn" type="button">How to play</button>
+        <div class="toggles">
+          <button class="chip" id="music-btn" type="button" aria-pressed="true">♪ Music</button>
+          <button class="chip" id="sfx-btn" type="button" aria-pressed="true">🔊 Sound</button>
+        </div>
+        <p class="records" id="records"></p>
+      </div>
+    </section>
+
+    <section class="overlay" id="how" hidden>
+      <div class="panel">
+        <h2>How to play</h2>
+        <ul class="how">
+          <li><b>Fireflies</b> peek out of the flowers. Tap them before they fade: +10.</li>
+          <li><b>Golden moths</b> are rare and quick: +50.</li>
+          <li><b>Sleepy bees</b>: don't tap them! At night a bee costs 3 seconds. For the Lantern Keeper it costs a lantern.</li>
+          <li>Catch fireflies in a row to raise your <b>multiplier</b> (up to ×5). Missing a firefly or tapping an empty flower resets it.</li>
+          <li><b>Firefly Night</b>: score as much as you can in 60 seconds. <b>Lantern Keeper</b>: every firefly that gets away costs one of your 3 lanterns.</li>
+          <li>Keyboard: the flowers match <b>Q W E / A S D / Z X C</b> or the number pad. P or Esc pauses.</li>
+        </ul>
+        <button class="btn primary" id="how-close" type="button">Got it</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="paused" hidden>
+      <div class="panel">
+        <h2>Paused</h2>
+        <button class="btn primary" id="resume" type="button">Resume</button>
+        <button class="btn" id="restart" type="button">Restart</button>
+        <button class="btn" id="quit" type="button">Main menu</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="end" hidden>
+      <div class="panel">
+        <h2 id="end-title">Night's over!</h2>
+        <p class="end-score" id="end-score"></p>
+        <p class="tag" id="end-text"></p>
+        <button class="btn primary" id="end-primary" type="button">Play again</button>
+        <button class="btn" id="end-secondary" type="button">Menu</button>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
