@@ -106,7 +106,7 @@ function paint() {
 
 function loop(t: number) {
   raf = requestAnimationFrame(loop);
-  const dt = Math.min(0.05, (t - last) / 1000); last = t;
+  const dt = Math.max(0, Math.min(0.05, (t - last) / 1000)); last = t;
   if (!running || paused) return;
   garden.step(dt);
   handle();
